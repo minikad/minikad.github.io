@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nathan Lautrou-Commarmond</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #1a3a2e;
+      --card-bg: #122b21;
+      --btn-bg: #e8f5e5;
+      --btn-hover: #d4edce;
+      --text-light: #e8f5e5;
+      --text-muted: #7aab8a;
+      --accent: #a8d5b5;
+      --radius: 60px;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      font-family: 'DM Sans', sans-serif;
+      padding: 24px 16px;
+      background-image:
+        radial-gradient(ellipse at 20% 20%, rgba(60,120,80,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(20,60,40,0.25) 0%, transparent 60%);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 32px;
+      padding: 40px 28px 36px;
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45), 0 2px 8px rgba(0,0,0,0.2);
+      animation: fadeUp 0.6s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .avatar-wrap {
+      position: relative;
+      margin-bottom: 18px;
+    }
+    .avatar-wrap img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 3px solid rgba(168,213,181,0.25);
+    }
+
+    .name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.45rem;
+      color: var(--text-light);
+      text-align: center;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .bio {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 28px;
+      line-height: 1.5;
+      max-width: 260px;
+    }
+
+    .links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--btn-bg);
+      border-radius: var(--radius);
+      padding: 14px 20px 14px 22px;
+      text-decoration: none;
+      color: #1a3a2e;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: background 0.18s, transform 0.14s, box-shadow 0.18s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      cursor: pointer;
+      border: none;
+      width: 100%;
+      gap: 10px;
+    }
+
+    .link-btn:hover {
+      background: var(--btn-hover);
+      transform: translateY(-2px) scale(1.012);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
+    .link-btn:active { transform: scale(0.98); }
+
+    .link-btn .icon {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      opacity: 0.7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .link-btn .label { flex: 1; text-align: center; }
+    .link-btn .arrow { opacity: 0.35; font-size: 1rem; flex-shrink: 0; }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: rgba(168,213,181,0.15);
+      margin: 20px 0 16px;
+    }
+
+    .footer {
+      font-size: 0.7rem;
+      color: rgba(122,171,138,0.45);
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    .link-btn { animation: fadeUp 0.5s cubic-bezier(.22,1,.36,1) both; }
+    .link-btn:nth-child(1) { animation-delay: 0.15s; }
+    .link-btn:nth-child(2) { animation-delay: 0.25s; }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <!-- PHOTO — mets photo_cv.jpg dans le même dossier que index.html -->
+  <div class="avatar-wrap">
+    <img src="photo_cv.jpg" alt="Nathan Lautrou-Commarmond" />
+  </div>
+
+  <h1 class="name">Nathan Lautrou-<br>Commarmond</h1>
+  <p class="bio">Étudiant · Développeur · Créatif</p>
+
+  <div class="links">
+
+    <!-- LINKEDIN — remplace TON-PROFIL par ton identifiant LinkedIn -->
+    <a class="link-btn" href="http://www.linkedin.com/in/nathan-lautrou-commarmond" target="_blank" rel="noopener">
+      <span class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+          <rect x="2" y="2" width="20" height="20" rx="5"/>
+          <path d="M7 10v7M7 7v.01M12 10v7M12 13a3 3 0 0 1 6 0v4"/>
+        </svg>
+      </span>
+      <span class="label">LinkedIn</span>
+      <span class="arrow">›</span>
+    </a>
+
+    <!-- EMAIL — remplace TON@EMAIL.com par ton adresse -->
+    <a class="link-btn" href="mailto:lautrou.commarmond.nathan@gmail.com">
+      <span class="icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#1a3a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+      </span>
+      <span class="label">Me contacter</span>
+      <span class="arrow">›</span>
+    </a>
+
+    <!-- POUR AJOUTER UN BOUTON, copie-colle un bloc <a class="link-btn"> ci-dessus -->
+
+  </div>
+
+  <div class="divider"></div>
+  <p class="footer">nathanlautrou.fr</p>
+
+</div>
+</body>
+</html>
